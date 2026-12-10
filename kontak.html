@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kontak - KieArt</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header-bar">
+    <a href="awal.html" class="kembali" aria-label="Kembali">&#8249;</a>
+    <h1 class="vt-page-title">Hubungi Kami</h1>
+    <button class="menu-toggle" id="menuBtn" aria-label="Buka Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="nav-overlay" id="navOverlay"></div>
+  <nav class="nav-drawer" id="navDrawer">
+    <a href="awal.html"><img src="img/history (1).png" alt=""> Sejarah</a>
+    <a href="daftarkegiatan.html"><img src="img/list.png" alt=""> Daftar Kegiatan</a>
+    <a href="agendakegiatan.html"><img src="img/7871230.png" alt=""> Agenda Kegiatan</a>
+    <a href="kontak.html" class="active-link"><img src="img/contact-information.png" alt=""> Kontak</a>
+    <a href="pendaftaran.html"><img src="img/edit.png" alt=""> Pendaftaran</a>
+    <a href="https://maps.app.goo.gl/p1ErJEreyR4TUKV8A" target="_blank"><img src="img/map.png" alt=""> Lokasi</a>
+  </nav>
+
+  <main class="glass-card form-card vt-main-card">
+    <form id="waForm">
+      <div class="floating-group">
+        <input type="text" id="name" name="name" placeholder=" " required />
+        <label for="name">Nama Anda</label>
+      </div>
+      <div class="floating-group">
+        <input type="text" id="phone" name="phone" placeholder=" " required />
+        <label for="phone">Alamat Anda</label>
+      </div>
+      <div class="floating-group">
+        <textarea id="message" name="message" placeholder=" " required></textarea>
+        <label for="message">Pesan Anda</label>
+      </div>
+      <button type="submit" class="btn-primary btn-full">Kirim via WhatsApp</button>
+    </form>
+    <p class="form-note">*Pesan akan langsung diarahkan ke WhatsApp admin KieArt</p>
+  </main>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navDrawer = document.getElementById('navDrawer');
+    const navOverlay = document.getElementById('navOverlay');
+    function toggleMenu() {
+      menuBtn.classList.toggle('active');
+      navDrawer.classList.toggle('open');
+      navOverlay.classList.toggle('open');
+    }
+    menuBtn.addEventListener('click', toggleMenu);
+    navOverlay.addEventListener('click', toggleMenu);
+
+    document.getElementById('waForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById('name').value.trim());
+      const alamat = encodeURIComponent(document.getElementById('phone').value.trim());
+      const message = encodeURIComponent(document.getElementById('message').value.trim());
+
+      const fullMessage = `Perkenalkan nama saya ${name}.\nSaya dari ${alamat}.\n\n${message}`;
+      const recipient = '6281477018580';
+      const url = `https://wa.me/${recipient}?text=${fullMessage}`;
+
+      window.open(url, '_blank');
+    });
+  </script>
+</body>
+</html>

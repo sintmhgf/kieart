@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+  <title>Cartoon Village - KieArt</title>  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header-bar">
+    <h1 class="vt-page-title">Cartoon Village</h1>
+    <button class="menu-toggle" id="menuBtn" aria-label="Buka Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <div class="nav-overlay" id="navOverlay"></div>
+  <nav class="nav-drawer" id="navDrawer">
+    <a href="awal.html" class="active-link">
+      <img src="img/history (1).png" alt=""> Sejarah
+    </a>
+    <a href="daftarkegiatan.html">
+      <img src="img/list.png" alt=""> Daftar Kegiatan
+    </a>
+    <a href="agendakegiatan.html">
+      <img src="img/7871230.png" alt=""> Agenda Kegiatan
+    </a>
+    <a href="kontak.html">
+      <img src="img/contact-information.png" alt=""> Kontak
+    </a>
+    <a href="pendaftaran.html">
+      <img src="img/edit.png" alt=""> Pendaftaran
+    </a>
+    <a href="https://maps.app.goo.gl/p1ErJEreyR4TUKV8A" target="_blank">
+      <img src="img/map.png" alt=""> Lokasi
+    </a>
+  </nav>
+
+  <main class="home-wrapper vt-main-card">
+    <section class="glass-card hero-showcase">
+      <div class="hero-text-area">
+        <span class="location-pill">📍 Desa Sidareja, Purbalingga</span>
+        <h2>Ruang Kreatif & Kampung Seni Bergaya Kartun</h2>
+        <p>Transformasi kawasan perdesaan menjadi ruang publik edukatif yang memadukan seni rupa modern dengan kekayaan tradisi budaya lokal.</p>
+        <div class="hero-actions">
+          <a href="daftarkegiatan.html" class="btn-primary">Jelajahi Kegiatan</a>
+          <a href="pendaftaran.html" class="btn-glass-secondary">Daftar Workshop</a>
+        </div>
+      </div>
+      <div class="hero-image-box">
+        <img src="img/profil.jpg" alt="Suasana Cartoon Village Sidareja">
+      </div>
+    </section>
+
+    <section class="highlight-grid">
+      <div class="glass-card highlight-card">
+        <div class="hl-number">2016</div>
+        <div class="hl-label">Awal Berdiri Komunitas</div>
+      </div>
+      <div class="glass-card highlight-card">
+        <div class="hl-number">Kie Art</div>
+        <div class="hl-label">Cartoon School Gallery</div>
+      </div>
+      <div class="glass-card highlight-card">
+        <div class="hl-number">5+ Seni</div>
+        <div class="hl-label">Karawitan, Mural, Wayang & Tari</div>
+      </div>
+    </section>
+
+    <h2 class="story-section-title">Perjalanan Sejarah Cartoon Village</h2>
+
+    <section class="story-grid">
+      <article class="glass-card story-chapter">
+        <span class="chapter-tag">Babak 01 • Awal Mula</span>
+        <h3>Inisiatif Menggambar di Teras Rumah (2016)</h3>
+        <p>Cartoon Village Sidareja terletak di Desa Sidareja, Kecamatan Kaligondang, Kabupaten Purbalingga, Jawa Tengah. Awal mula gerakan ini dimulai sekitar tahun 2016 ketika seorang seniman muda desa bernama <strong>Kie Seni</strong>, pendiri komunitas <strong>Kie Art</strong>, berinisiatif memperkenalkan seni rupa khususnya gambar kartun kepada anak-anak desa yang sebelumnya kurang memiliki akses pendidikan seni formal.</p>
+        <p>Kegiatan dimulai secara sederhana seperti menggambar bersama di teras rumah, mendongeng sambil membuat ilustrasi, hingga mengenalkan tokoh-tokoh kartun yang mudah dipahami anak-anak.</p>
+      </article>
+
+      <article class="glass-card story-chapter">
+        <span class="chapter-tag">Babak 02 • Transformasi Desa</span>
+        <h3>Menyulap Sudut Desa Menjadi Kanvas Warna-Warni</h3>
+        <p>Melihat antusiasme besar dari anak-anak dan dukungan orang tua, kegiatan ini berkembang menjadi komunitas seni berbasis warga. Fokusnya meluas mencakup seni gambar, pembuatan wayang kartun, pertunjukan seni, hingga mendekorasi lingkungan desa.</p>
+        <p>Mural bergaya kartun mulai menghiasi tembok rumah warga, sekolah, dan sepanjang jalan desa menjadikan setiap sudut Sidareja sebagai galeri terbuka yang memuat pesan moral dan cerita lokal.</p>
+      </article>
+
+      <article class="glass-card story-chapter">
+        <span class="chapter-tag">Babak 03 • Pusat Edukasi & Budaya</span>
+        <h3>Kie Art Cartoon School Gallery</h3>
+        <p>Seiring dikenalnya Cartoon Village oleh masyarakat luas, komunitas ini mendirikan <strong>Kie Art Cartoon School Gallery</strong> sebagai ruang belajar seni rupa informal yang terbuka untuk umum. Selain menggambar, galeri ini menjadi pusat pelatihan karawitan, tari ujungan, pertunjukan wayang kartun, dan mural bersama warga.</p>
+        <p>Kini, Cartoon Village Sidareja menjadi ikon desa kreatif di Kabupaten Purbalingga sekaligus laboratorium hidup seni rupa dan budaya yang digerakkan oleh kebersamaan warga desa.</p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navDrawer = document.getElementById('navDrawer');
+    const navOverlay = document.getElementById('navOverlay');
+
+    function toggleMenu() {
+      menuBtn.classList.toggle('active');
+      navDrawer.classList.toggle('open');
+      navOverlay.classList.toggle('open');
+    }
+
+    menuBtn.addEventListener('click', toggleMenu);
+    navOverlay.addEventListener('click', toggleMenu);
+  </script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Form Pendaftaran Kegiatan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header-bar">
+    <a href="awal.html" class="kembali" aria-label="Kembali">&#8249;</a>
+    <h2 class="vt-page-title">Form Pendaftaran Kegiatan</h2>
+    <button class="menu-toggle" id="menuBtn" aria-label="Buka Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="nav-overlay" id="navOverlay"></div>
+  <nav class="nav-drawer" id="navDrawer">
+    <a href="awal.html"><img src="img/history (1).png" alt=""> Sejarah</a>
+    <a href="daftarkegiatan.html"><img src="img/list.png" alt=""> Daftar Kegiatan</a>
+    <a href="agendakegiatan.html"><img src="img/7871230.png" alt=""> Agenda Kegiatan</a>
+    <a href="kontak.html"><img src="img/contact-information.png" alt=""> Kontak</a>
+    <a href="pendaftaran.html" class="active-link"><img src="img/edit.png" alt=""> Pendaftaran</a>
+    <a href="https://maps.app.goo.gl/p1ErJEreyR4TUKV8A" target="_blank"><img src="img/map.png" alt=""> Lokasi</a>
+  </nav>
+
+  <main class="glass-card form-card vt-main-card">
+    <form id="registrationForm">
+      <div class="floating-group">
+        <input type="text" id="name" name="name" placeholder=" " required />
+        <label for="name">Nama Lengkap</label>
+      </div>
+      <div class="floating-group">
+        <input type="email" id="email" name="email" placeholder=" " required />
+        <label for="email">Email</label>
+      </div>
+      <div class="floating-group">
+        <input type="tel" id="phone" name="phone" placeholder=" " pattern="^\d{9,15}$" required />
+        <label for="phone">Nomor Telepon (Contoh: 08123456789)</label>
+      </div>
+      <div class="floating-group">
+        <select id="activity" name="activity" required>
+          <option value="" disabled selected hidden></option>
+          <option value="Workshop Karawitan">Workshop Karawitan</option>
+          <option value="Workshop Pembuatan Wayang Kartun">Workshop Pembuatan Wayang Kartun</option>
+          <option value="Workshop Seni Rupa">Workshop Seni Rupa</option>
+          <option value="Workshop Tari">Workshop Tari</option>
+          <option value="Workshop Rajut">Workshop Rajut</option>
+          <option value="Workshop Membuat Topeng Kayu">Workshop Membuat Topeng Kayu</option>
+          <option value="Workshop Recycle">Workshop Recycle</option>
+        </select>
+        <label for="activity">Pilih Kegiatan</label>
+      </div>
+      <button type="submit" class="btn-primary btn-full">Daftar via WhatsApp</button>
+    </form>
+  </main>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navDrawer = document.getElementById('navDrawer');
+    const navOverlay = document.getElementById('navOverlay');
+    function toggleMenu() {
+      menuBtn.classList.toggle('active');
+      navDrawer.classList.toggle('open');
+      navOverlay.classList.toggle('open');
+    }
+    menuBtn.addEventListener('click', toggleMenu);
+    navOverlay.addEventListener('click', toggleMenu);
+
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const activity = document.getElementById('activity').value;
+
+      if (!name || !email || !phone || !activity) {
+        alert('Mohon lengkapi semua isian sebelum mengirim.');
+        return;
+      }
+
+      const message = `*PENDAFTARAN KEGIATAN*\n\n` +
+                      ` Nama: ${name}\n` +
+                      ` Email: ${email}\n` +
+                      ` Telepon: ${phone}\n` +
+                      ` Kegiatan: ${activity}`;
+
+      const encodedMessage = encodeURIComponent(message);
+      const targetNumber = '6281477018580';
+      const waLink = `https://wa.me/${targetNumber}?text=${encodedMessage}`;
+
+      window.open(waLink, '_blank');
+    });
+  </script>
+</body>
+</html>

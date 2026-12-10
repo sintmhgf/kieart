@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Kegiatan - KieArt</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header-bar">
+        <a href="awal.html" class="kembali" aria-label="Kembali">&#8249;</a>
+        <h1 class="vt-page-title">Agenda Kegiatan</h1>
+        <button class="menu-toggle" id="menuBtn" aria-label="Buka Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <div class="nav-overlay" id="navOverlay"></div>
+    <nav class="nav-drawer" id="navDrawer">
+        <a href="awal.html"><img src="img/history (1).png" alt=""> Sejarah</a>
+        <a href="daftarkegiatan.html"><img src="img/list.png" alt=""> Daftar Kegiatan</a>
+        <a href="agendakegiatan.html" class="active-link"><img src="img/7871230.png" alt=""> Agenda Kegiatan</a>
+        <a href="kontak.html"><img src="img/contact-information.png" alt=""> Kontak</a>
+        <a href="pendaftaran.html"><img src="img/edit.png" alt=""> Pendaftaran</a>
+        <a href="https://maps.app.goo.gl/p1ErJEreyR4TUKV8A" target="_blank"><img src="img/map.png" alt=""> Lokasi</a>
+    </nav>
+    
+    <main class="main-wrapper vt-main-card">
+        <div class="agenda-grid">
+            <!-- Senin -->
+            <div class="glass-card agenda-card">
+                <div>
+                    <div class="agenda-header">
+                        <span class="agenda-day">Senin</span>
+                        <span class="agenda-badge libur">Istirahat</span>
+                    </div>
+                    <p class="agenda-empty">Tidak ada jadwal latihan rutin</p>
+                </div>
+            </div>
+
+            <!-- Selasa -->
+            <div class="glass-card agenda-card">
+                <div>
+                    <div class="agenda-header">
+                        <span class="agenda-day">Selasa</span>
+                        <span class="agenda-badge">1 Sesi</span>
+                    </div>
+                    <ul class="agenda-list">
+                        <li class="agenda-item">
+                            <div class="agenda-title">Karawitan Ageng</div>
+                            <div class="agenda-time">🕒 20:00 – 22:30 WIB</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Rabu -->
+            <div class="glass-card agenda-card">
+                <div>
+                    <div class="agenda-header">
+                        <span class="agenda-day">Rabu</span>
+                        <span class="agenda-badge">1 Sesi</span>
+                    </div>
+                    <ul class="agenda-list">
+                        <li class="agenda-item">
+                            <div class="agenda-title">Karawitan Sepuh</div>
+                            <div class="agenda-time">🕒 20:00 – 23:30 WIB</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Kamis -->
+            <div class="glass-card agenda-card">
+                <div>
+                    <div class="agenda-header">
+                        <span class="agenda-day">Kamis</span>
+                        <span class="agenda-badge">1 Sesi</span>
+                    </div>
+                    <ul class="agenda-list">
+                        <li class="agenda-item">
+                            <div class="agenda-title">Wayang Kartun</div>
+                            <div class="agenda-time">🕒 15:00 – 17:00 WIB</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Jumat -->
+            <div class="glass-card agenda-card">
+                <div>
+                    <div class="agenda-header">
+                        <span class="agenda-day">Jumat</span>
+                        <span class="agenda-badge">1 Sesi</span>
+                    </div>
+                    <ul class="agenda-list">
+                        <li class="agenda-item">
+                            <div class="agenda-title">Karawitan Sepuh</div>
+                            <div class="agenda-time">🕒 20:00 – 23:30 WIB</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Sabtu -->
+            <div class="glass-card agenda-card">
+                <div>
+                    <div class="agenda-header">
+                        <span class="agenda-day">Sabtu</span>
+                        <span class="agenda-badge">2 Sesi</span>
+                    </div>
+                    <ul class="agenda-list">
+                        <li class="agenda-item">
+                            <div class="agenda-title">Seni Rupa</div>
+                            <div class="agenda-time">🕒 09:00 – 11:30 WIB</div>
+                        </li>
+                        <li class="agenda-item">
+                            <div class="agenda-title">Karawitan Ageng</div>
+                            <div class="agenda-time">🕒 20:00 – 23:00 WIB</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Minggu -->
+            <div class="glass-card agenda-card">
+                <div>
+                    <div class="agenda-header">
+                        <span class="agenda-day">Minggu</span>
+                        <span class="agenda-badge">2 Sesi</span>
+                    </div>
+                    <ul class="agenda-list">
+                        <li class="agenda-item">
+                            <div class="agenda-title">Tari Ageng</div>
+                            <div class="agenda-time">🕒 09:00 – 11:30 WIB</div>
+                        </li>
+                        <li class="agenda-item">
+                            <div class="agenda-title">Tari Alit</div>
+                            <div class="agenda-time">🕒 13:00 – 15:00 WIB</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const navDrawer = document.getElementById('navDrawer');
+        const navOverlay = document.getElementById('navOverlay');
+        function toggleMenu() {
+            menuBtn.classList.toggle('active');
+            navDrawer.classList.toggle('open');
+            navOverlay.classList.toggle('open');
+        }
+        menuBtn.addEventListener('click', toggleMenu);
+        navOverlay.addEventListener('click', toggleMenu);
+    </script>
+</body>
+</html>

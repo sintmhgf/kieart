@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Kegiatan - KieArt</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="fullscreen-page">
+    <header class="header-bar">
+        <a href="awal.html" class="kembali" aria-label="Kembali">&#8249;</a>
+        <h1 class="vt-page-title">Daftar Kegiatan</h1>
+        <button class="menu-toggle" id="menuBtn" aria-label="Buka Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <div class="nav-overlay" id="navOverlay"></div>
+    <nav class="nav-drawer" id="navDrawer">
+        <a href="awal.html"><img src="img/history (1).png" alt=""> Sejarah</a>
+        <a href="daftarkegiatan.html" class="active-link"><img src="img/list.png" alt=""> Daftar Kegiatan</a>
+        <a href="agendakegiatan.html"><img src="img/7871230.png" alt=""> Agenda Kegiatan</a>
+        <a href="kontak.html"><img src="img/contact-information.png" alt=""> Kontak</a>
+        <a href="pendaftaran.html"><img src="img/edit.png" alt=""> Pendaftaran</a>
+        <a href="https://maps.app.goo.gl/p1ErJEreyR4TUKV8A" target="_blank"><img src="img/map.png" alt=""> Lokasi</a>
+    </nav>
+
+    <main class="fs-carousel-container">
+        <div class="fs-slide" id="fsSlide">
+            <div class="fs-item vt-tari" style="background-image: url('img/tari ujung.jpg');">
+                <div class="fs-thumb-label">Tari Ujungan</div>
+                <div class="fs-content">
+                    <span class="fs-badge">Kie Art Workshop</span>
+                    <div class="fs-name">Tari Ujungan</div>
+                    <div class="fs-des">Seni tari khas Desa Sidareja yang berakar dari tradisi ritual dan permainan adu bambu penuh nilai simbolik.</div>
+                    <a href="tariujung.html" class="fs-btn">Lihat Detail</a>
+                </div>
+            </div>
+
+            <div class="fs-item vt-karawitan" style="background-image: url('img/karawitan.jpg');">
+                <div class="fs-thumb-label">Karawitan</div>
+                <div class="fs-content">
+                    <span class="fs-badge">Kie Art Workshop</span>
+                    <div class="fs-name">Karawitan</div>
+                    <div class="fs-des">Belajar memainkan gamelan tradisional Jawa seperti saron, kendang, dan bonang dalam ansambel yang harmonis.</div>
+                    <a href="karawitan.html" class="fs-btn">Lihat Detail</a>
+                </div>
+            </div>
+
+            <div class="fs-item vt-mural" style="background-image: url('img/mural.jpg');">
+                <div class="fs-thumb-label">Mural</div>
+                <div class="fs-content">
+                    <span class="fs-badge">Kie Art Workshop</span>
+                    <div class="fs-name">Mural (Lukis Dinding)</div>
+                    <div class="fs-des">Memperindah ruang publik dan tembok desa melalui seni lukis dinding bertema budaya lokal dan cerita rakyat.</div>
+                    <a href="mural.html" class="fs-btn">Lihat Detail</a>
+                </div>
+            </div>
+
+            <div class="fs-item vt-wayang" style="background-image: url('img/profil.jpg');">
+                <div class="fs-thumb-label">Wayang Kartun</div>
+                <div class="fs-content">
+                    <span class="fs-badge">Kie Art Workshop</span>
+                    <div class="fs-name">Wayang Kartun</div>
+                    <div class="fs-des">Kreasi unik memadukan seni tradisi pewayangan dengan karakter kartun modern yang ekspresif dan edukatif.</div>
+                    <a href="wayang.html" class="fs-btn">Lihat Detail</a>
+                </div>
+            </div>
+
+            <div class="fs-item vt-gambar" style="background-image: url('img/gambar.jpg');">
+                <div class="fs-thumb-label">Menggambar</div>
+                <div class="fs-content">
+                    <span class="fs-badge">Kie Art Workshop</span>
+                    <div class="fs-name">Menggambar</div>
+                    <div class="fs-des">Ruang belajar kreatif bagi anak-anak untuk mengekspresikan imajinasi lewat gambar kartun dan tokoh legenda lokal.</div>
+                    <a href="gambar.html" class="fs-btn">Lihat Detail</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="fs-nav-buttons">
+            <button id="fsPrev" aria-label="Sebelumnya">&#8592;</button>
+            <button id="fsNext" aria-label="Berikutnya">&#8594;</button>
+        </div>
+    </main>
+
+    <script>
+        // Toggle Menu Garis Tiga
+        const menuBtn = document.getElementById('menuBtn');
+        const navDrawer = document.getElementById('navDrawer');
+        const navOverlay = document.getElementById('navOverlay');
+        function toggleMenu() {
+            menuBtn.classList.toggle('active');
+            navDrawer.classList.toggle('open');
+            navOverlay.classList.toggle('open');
+        }
+        menuBtn.addEventListener('click', toggleMenu);
+        navOverlay.addEventListener('click', toggleMenu);
+
+        // Logika Fullscreen Carousel Slider Card Expansion
+        const slide = document.getElementById('fsSlide');
+        const nextBtn = document.getElementById('fsNext');
+        const prevBtn = document.getElementById('fsPrev');
+
+        function nextSlide() {
+            const items = document.querySelectorAll('.fs-item');
+            slide.appendChild(items[0]);
+        }
+
+        function prevSlide() {
+            const items = document.querySelectorAll('.fs-item');
+            slide.prepend(items[items.length - 1]);
+        }
+
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        // Klik kartu kecil di sisi kanan untuk langsung menjadikannya full layar
+        slide.addEventListener('click', (e) => {
+            const clickedItem = e.target.closest('.fs-item');
+            if (!clickedItem) return;
+            const items = Array.from(document.querySelectorAll('.fs-item'));
+            const clickedIndex = items.indexOf(clickedItem);
+
+            // Jika kartu yang diklik berada di posisi ke-3 ke atas (kartu mengambang)
+            if (clickedIndex >= 2) {
+                const steps = clickedIndex - 1;
+                for (let i = 0; i < steps; i++) {
+                    nextSlide();
+                }
+            }
+        });
+
+        // Navigasi Keyboard (Panah Kiri/Kanan)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        // Dukungan Geser (Swipe) di layar sentuh
+        let startX = 0;
+        slide.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+        }, { passive: true });
+
+        slide.addEventListener('touchend', (e) => {
+            const diffX = startX - e.changedTouches[0].clientX;
+            if (Math.abs(diffX) > 40) {
+                if (diffX > 0) nextSlide();
+                else prevSlide();
+            }
+        });
+    </script>
+</body>
+</html>
